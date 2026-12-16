@@ -1,8 +1,71 @@
 # Demure Burgers — The Art of Indulgence
 
-An independent 100 Websites Challenge concept for a virtual kitchen in Northmead, Benoni. The site is plain HTML, CSS and JavaScript. Photography, fonts and GSAP are served locally; orders go to WhatsApp or Mr D.
+**Quiet Luxury | Food advertising meets web design | 100 Websites Challenge**
 
-[GitHub Pages site](https://frankd-ux.github.io/demure-burgers/)
+[View the live website](https://frankd-ux.github.io/demure-burgers/)
+
+An independent portfolio project for a virtual kitchen in Northmead, Benoni, South Africa. The objective was to translate an established social media presence into a distinctive, mobile-friendly food discovery and ordering experience.
+
+## Business discovery and strategy
+
+Research across TikTok, Facebook, Instagram and Mr D informed the content and ordering journey. Because Demure operates a virtual kitchen with no walk-ins, the website prioritises food discovery and direct links to existing ordering channels rather than reservations or a new checkout system.
+
+**Social media → Website → Food discovery → Order**
+
+The menu is a dated snapshot of 31 distinct products across seven categories from Mr D, checked on 16 December 2026. Prices are indicative, not live quotes; availability and direct-order pricing remain with the business.
+
+## Creative direction
+
+The initial Art of Indulgence concept used charcoal, amber and cream. Although these colours complemented the food, the combination risked resembling a conventional gourmet burger website. The final Quiet Luxury direction instead draws on the contrast between the understated name Demure and its indulgent food.
+
+> Restrained design, unrestrained food.
+
+| Colour | Hex | Rationale |
+| --- | --- | --- |
+| Dark Olive | `#30382A` | Understated sophistication and a distinctive alternative to conventional fast-food colours. |
+| Espresso | `#241C17` | Rich depth and associations with grilled food and toasted ingredients. |
+| Antique Gold | `#B6A16B` | Restrained premium accents rather than conventional fast-food yellow. |
+| Parchment | `#F1E9DA` | Warm editorial contrast and readable menu surfaces. |
+
+The palette is implemented in CSS custom properties. Bodoni Moda provides expressive, high-contrast editorial headlines; system sans-serif typography supports functional navigation, prices and body copy. Subtle grain adds depth without competing with the food.
+
+## Advertising-first hero
+
+Rather than placing copy and a product photograph into two disconnected columns, the hero is composed as a single food advertisement. Oversized typography sits behind an isolated authentic burger, with a contact shadow and carefully placed supporting copy and calls to action. Independent HTML and image layers keep the design responsive and interactive rather than flattening the reference artwork into a screenshot.
+
+The campaign label “The Signature” deliberately avoids assigning an unconfirmed menu name to the photographed burger.
+
+## Experience and final refinements
+
+- **The Demure Collection:** expanded from a small selection into an editorial gallery of ten distinct photographs, with full-resolution lightbox viewing and uncropped gallery images.
+- **More than a burger / sharing:** photographic compositions communicate the breadth of the offering without claiming unverified meal identities.
+- **Menu:** seven category filters and indicative prices help visitors explore the offering.
+- **Small details. Big appetites.:** branded packaging and food presentation support the story, with prominent Instagram, Facebook and TikTok marks.
+- **Make it Demure:** branded WhatsApp and Mr D ordering tiles make the next step recognizable.
+- **Footer:** recognizable social icons replace text-only links; portfolio attribution belongs in this README rather than the customer-facing interface.
+
+## Engineering approach
+
+The site uses plain HTML, CSS and JavaScript, locally bundled Bodoni Moda fonts and GSAP 3.15.1. CSS handles responsive composition and local WebP photography; GSAP provides restrained motion with reduced-motion support. A Node build produces static output for GitHub Pages. Relative asset URLs support project-subdirectory hosting. There is no backend, custom checkout or live inventory integration.
+
+## Quality assurance
+
+The recorded implementation handoff reports five passing static tests, a successful production build and Chromium checks at 320, 375, 768, 1024, 1440 and 1920 pixels. Checks covered overflow, headline fit, images, filters, navigation, destinations and console errors. Axe reported no WCAG A/AA violations in the tested desktop and mobile states, with manual contrast review still recommended for textured and photographic surfaces. These are recorded results, not a fresh test run performed for this documentation update.
+
+See [verification and open decisions](docs/handoff.md) for details.
+
+## Photography decisions
+
+Generated concept artwork was used to explore composition, not to represent actual products. Production imagery comes from the supplied photo archive. Images with unresolved AI-content uncertainty were withheld; uncertain product identities are treated as editorial imagery. The hero cutout preserves the photographed ingredients and proportions. The project records Frank's confirmation of public usage rights for the logo and photographs used.
+
+Sources: [Facebook](https://web.facebook.com/profile.php?id=61572398680024), [Instagram](https://www.instagram.com/demureburgers/), [TikTok](https://www.tiktok.com/@demureburgersptyltd), and [Mr D](https://www.mrd.com/delivery/restaurant/demure-burgers-northmead/36413). See the [asset provenance register](docs/asset-provenance.md) for file-level mapping.
+
+## Reflection
+
+This project demonstrates how business discovery, art direction and engineering can support the same objective. The key decisions were to differentiate the brand through colour, use authentic photography as the visual centrepiece, and make existing ordering channels easy to reach. Iterative review expanded the gallery and improved social and ordering visibility without discarding the approved design direction.
+
+This is an independent 100 Websites Challenge portfolio project, not a claim of an official commercial commission.
+
 
 ## Local preview
 
@@ -27,10 +90,8 @@ The gallery uses ten distinct, uncropped photographs from the supplied `burger.z
 
 Instagram, Facebook, TikTok and WhatsApp marks are optimized local WebP renditions of [Bootstrap Icons](https://icons.getbootstrap.com/). The Mr D tile uses the official icon from [Mr D’s App Store listing](https://apps.apple.com/za/app/mr-d-groceries-takeaway/id1031141698).
 
-## Local review
+## Review materials
 
-- Desktop (1440 px): [hero](docs/review/desktop-hero.png) · [full homepage](docs/review/desktop-homepage.png) · [lightbox](docs/review/desktop-lightbox.png)
-- Mobile (375 px): [hero](docs/review/mobile-hero.png) · [full homepage](docs/review/mobile-homepage.png) · [lightbox](docs/review/mobile-lightbox.png)
-- [Asset provenance](docs/asset-provenance.md) · [Verification and open decisions](docs/handoff.md)
+Desktop and mobile hero, homepage and lightbox screenshots are retained locally in `docs/review/`; the original photo archive also remains local. See [asset provenance](docs/asset-provenance.md) and [verification and open decisions](docs/handoff.md).
 
 Review screenshots and the original photo archive stay in the local project. The GitHub Pages workflow builds and publishes only `dist/`. Frank confirmed public usage rights for the logo and the photographs used on the site.
