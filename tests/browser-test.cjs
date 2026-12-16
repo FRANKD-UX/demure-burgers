@@ -75,9 +75,68 @@ const server = createServer(async (req,res) => {
         await page.locator('.navigation a[href="#order"]').first().click();
         assert.equal(await page.locator('.mobile-toggle').getAttribute('aria-expanded'),'false');
       }
-      for (const href of ['https://wa.me/27723337752', 'https://www.mrd.com/delivery/restaurant/demure-burgers-northmead/36413', 'https://www.tiktok.com/@demureburgersptyltd', 'https://web.facebook.com/profile.php?id=61572398680024', 'https://www.instagram.com/demureburgers/']) {
-        assert(await page.locator(`a[href="${href}"]`).first().isVisible(), href);
+      const socials = [
+        ['Instagram', 'https://www.instagram.com/demureburgers/'],
+        ['Facebook', 'https://web.facebook.com/profile.php?id=61572398680024'],
+        ['TikTok', 'https://www.tiktok.com/@demureburgersptyltd'],
+      ];
+      for (const [name, href] of socials) {
+        const featured = page.getByRole('navigation', { name: 'Follow Demure' }).getByRole('link', {name});
+        const footer = page.locator('.footer-socials').getByRole('link', {name});
+        assert.equal(await featured.getAttribute('href'), href);
+        assert.equal(await footer.getAttribute('href'), href);
+        assert.equal((await featured.locator('img').boundingBox()).width, 40);
+        assert.equal((await footer.locator('img').boundingBox()).width, 28);
+        const target = await footer.boundingBox();
+        assert(target.width >= 44 && target.height >= 44, name);
       }
+      const orderTiles = page.locator('.order-tile');
+      assert.equal(await orderTiles.nth(0).getAttribute('href'), 'https://wa.me/27723337752');
+      assert.equal(await orderTiles.nth(1).getAttribute('href'), 'https://www.mrd.com/delivery/restaurant/demure-burgers-northmead/36413');
+      const [direct, delivery] = await Promise.all([orderTiles.nth(0).boundingBox(), orderTiles.nth(1).boundingBox()]);
+      assert(Math.abs(direct.width - delivery.width) < 1);
+      if (width <= 520) assert(delivery.y >= direct.y + direct.height);
+      else assert.equal(direct.y, delivery.y);
+
+      const photos = page.locator('.collection-grid a');
+      assert.equal(await photos.count(), 10);
+      const photoSizes = await photos.locator('img').evaluateAll(images => images.map(img => ({
+        actual: img.clientWidth / img.clientHeight,
+        natural: img.naturalWidth / img.naturalHeight,
+        right: img.getBoundingClientRect().right,
+      })));
+      assert(photoSizes.every(photo => Math.abs(photo.actual - photo.natural) < .015 && photo.right <= width));
+      assert(new Set(photoSizes.map(photo => photo.natural.toFixed(2))).size >= 3);
+
+      const viewer = page.getByRole('dialog', { name: 'Demure Collection photo viewer' });
+      const closePhoto = viewer.getByRole('button', { name: 'Close' });
+      const firstPhoto = photos.first();
+      await firstPhoto.focus();
+      await page.keyboard.press('Enter');
+      assert(await viewer.isVisible());
+      assert(await closePhoto.evaluate(button => document.activeElement === button));
+      const fullSize = viewer.locator('img');
+      await fullSize.evaluate(img => img.decode());
+      assert.equal(await fullSize.evaluate(img => img.naturalWidth), 1440);
+      await page.keyboard.press('Tab');
+      assert(await viewer.getByRole('button', { name: 'Previous photo' }).evaluate(button => document.activeElement === button));
+      await page.keyboard.press('ArrowLeft');
+      assert.equal(await fullSize.getAttribute('src'), await photos.last().evaluate(link => link.href));
+      await viewer.getByRole('button', { name: 'Next photo' }).click();
+      assert.equal(await fullSize.getAttribute('src'), await firstPhoto.evaluate(link => link.href));
+      if (width === 1440 || width === 375) {
+        const label = width === 1440 ? 'desktop' : 'mobile';
+        await fullSize.evaluate(img => img.decode());
+        await closePhoto.focus();
+        await page.screenshot({path:resolve(__dirname,`../docs/review/${label}-lightbox.png`)});
+      }
+      await page.keyboard.press('Escape');
+      await viewer.waitFor({state:'hidden'});
+      assert(await firstPhoto.evaluate(link => document.activeElement === link));
+      await photos.nth(1).click();
+      await closePhoto.click();
+      await viewer.waitFor({state:'hidden'});
+      assert(await photos.nth(1).evaluate(link => document.activeElement === link));
       assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||!i.naturalWidth).length),0);
       assert.equal(await page.evaluate(() => typeof window.gsap), 'undefined');
       await page.evaluate(()=>{ document.activeElement.blur(); window.scrollTo(0,0); });
@@ -89,7 +148,7 @@ const server = createServer(async (req,res) => {
         await page.screenshot({path:resolve(__dirname,`../docs/review/${label}-hero.png`),clip:{x:0,y:0,width,height:Math.ceil(heroBottom)}});
       }
       assert.deepEqual(errors,[]);
-      console.log('PASS',width+'px', 'no overflow, 7 filters, category links, images, ordering and socials, no console errors'+(width<=760?', mobile navigation':''));
+      console.log('PASS',width+'px', 'no overflow, 7 filters, category links, gallery, keyboard lightbox, ordering and socials, no console errors'+(width<=760?', mobile navigation':''));
       await page.close();
     }
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });

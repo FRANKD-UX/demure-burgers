@@ -5,6 +5,7 @@ The original JPEGs are preserved unmodified in the local file `docs/sources/burg
 | Image | Original JPEG | Local WebP in `assets/photography/` | Placement and processing |
 | --- | --- | --- | --- |
 | 01 | `474891949_122101519274746622_895854263225304562_n.jpg` | `01-brand-mark.webp` | Supplied logo; isolated, trimmed and resized. Header, favicon and footer. |
+| 02 | `613017610_17987735345923047_4783729535555187762_n.jpg` | `collection/02-toasted-sandwich.webp` | Toasted sandwich in the gallery. |
 | 03 | `620853191_17989190252923047_4388964932797314628_n.jpg` | `03-feast.webp` | Cropped sharing spread. Editorial use; no product identification. |
 | 04 | `620729512_17989190243923047_7189930923836229220_n.jpg` | `04-signature.webp`, `04-signature-small.webp` | Hand-traced alpha mask, background and glove removed; burger colour, proportions and ingredients retained. “The Signature” is campaign copy. |
 | 05 | `619968206_17989190261923047_6037569753877006133_n.jpg` | `05-table.webp` | Cropped wide view of the spread; sharing inset. |
@@ -16,7 +17,7 @@ The original JPEGs are preserved unmodified in the local file `docs/sources/burg
 | 16 | `846754535_18024842339923047_4274253768611587186_n.jpg` | `16-presentation.webp` | Kitchen story; food presentation and brand sign. |
 | 17 | `864228933_18026495939923047_760636753005428559_n.jpg` | `17-collection.webp` | Cropped burger portrait; editorial collection. |
 
-The photographs above were resized and encoded as WebP. The supporting photos have mild colour balancing; some receive a CSS mask or exposure adjustment in the layout. Image 02 is unused. Images 11–15 remain in the source archive and are excluded from the site and its build. The earlier concept artwork is retained with the existing project files; none of it ships in `dist/`.
+The photographs above were resized and encoded as WebP. The supporting photos have mild colour balancing; some receive a CSS mask or exposure adjustment in the layout. The gallery uses separate uncropped encodes of archive images 02, 03, 04, 06–10, 16 and 17 in `assets/photography/collection/`. Matching `-full.webp` files retain the original pixel dimensions. Photo 05 remains in the sharing inset. Images 11–15 remain in the source archive and are excluded from the site and its build pending confirmation. The earlier concept artwork is retained with the existing project files; none of it ships in `dist/`.
 
 - `grain.webp`: small procedural noise tile used as surface texture; contains no food imagery.
 - `assets/fonts/bodoni-moda*.woff2`: Bodoni Moda Latin files from Google Fonts, bundled with the [SIL Open Font License](../assets/fonts/Bodoni-OFL.txt).
