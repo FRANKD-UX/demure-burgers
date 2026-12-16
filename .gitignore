@@ -1,0 +1,13 @@
+dist/
+node_modules/
+test-results/
+
+# Local review materials and archived photography must stay out of the public repo.
+docs/sources/
+docs/review/
+docs/desktop-1440.png
+docs/mobile-390.png
+docs/north-star-approved.png
+assets/*.webp
+assets/fonts/ubuntu-sans-italic.ttf
+assets/fonts/LICENSE.txt
